@@ -1,0 +1,599 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+.banner {
+  position: relative;
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #a70000, #000, #1a0033);
+  color: gold;
+  overflow: hidden;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('images/stadium.jpg') no-repeat center center/cover;
+  opacity: 0.15; /* soft background stadium image */
+  z-index: 0;
+}
+
+.banner .logo {
+  width: 150px;
+  z-index: 1;
+  position: relative;
+  box-shadow: 0 0 25px gold;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.banner .logo:hover {
+  transform: scale(1.1);
+}
+
+.banner h1 {
+  font-size: 48px;
+  font-weight: bold;
+  color: gold;
+  text-shadow: 2px 2px 12px #000;
+  margin: 20px 0 10px;
+  z-index: 1;
+  position: relative;
+}
+
+.banner p {
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 1px 1px 6px #000;
+  z-index: 1;
+  position: relative;
+}
+
+@keyframes flare {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.banner h1 {
+  animation: flare 2s infinite;
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 0, 0, 0.05),
+    rgba(255, 0, 0, 0.05) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  z-index: 0;
+}
+
+
+
+nav {
+  background: #000;
+  text-align: center;
+  padding: 12px;
+}
+
+nav a {
+  color: white;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+
+
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.jersey img {
+  max-width: 350px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg, #1a0000, #000);
+  border: 1px solid #a70000;
+  border-radius: 14px;
+  padding: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+.card img {
+  width: 100%;
+  height: 295px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #a70000;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+}
+
+
+.card h3 {
+  color: gold;
+  margin: 10px 0 5px;
+}
+
+.card p {
+  color: #ddd;
+  margin: 0;
+}
+
+.schedule-section {
+  background: linear-gradient(135deg, #000, #1a0033, #a70000);
+}
+
+.schedule-section h2 {
+  color: gold;
+  margin-bottom: 25px;
+}
+
+.schedule-table {
+  margin: auto;
+  width: 80%;
+  border-collapse: collapse;
+  background: #1c1c1c;
+  color: white;
+}
+
+.schedule-table th,
+.schedule-table td {
+  border: 1px solid #a70000;
+  padding: 12px;
+}
+
+.schedule-table th {
+  background: #a70000;
+  color: gold;
+}
+
+.schedule-table tr:hover {
+  background: #2a0000;
+}
+
+
+/* Footer Styling */
+.footer {
+  background: linear-gradient(135deg, #000000, #1a0033, #a70000);
+  color: gold;
+  padding: 50px 20px 20px 20px;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  gap: 30px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-section h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: gold;
+  text-shadow: 0 0 5px #fff;
+}
+
+.footer-section p, 
+.footer-section li {
+  font-size: 14px;
+  color: #ddd;
+  line-height: 1.6;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: gold;
+}
+
+.social-icons {
+  margin-top: 10px;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  transition: transform 0.3s;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+
+.social-icons img {
+  width: 25px;
+  height: 25px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 15px 0;
+  border-top: 1px solid rgba(255, 215, 0, 0.4);
+  margin-top: 30px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+
+.stats-section {
+  background: radial-gradient(circle at top, #2b0000, #000);
+}
+
+.stats-list {
+  max-width: 700px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: linear-gradient(to right, #111, #1c0000);
+  border-left: 5px solid gold;
+  border-radius: 8px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.stat-row:hover {
+  transform: translateX(8px);
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.5);
+}
+
+.stat-title {
+  font-size: 16px;
+  color: #ddd;
+  text-align: left;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: bold;
+  color: gold;
+}
+
+
+.news-section {
+  background: linear-gradient(135deg, #000, #1a0033, #a70000);
+}
+
+.news-grid {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.news-card {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid #a70000;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: left;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.news-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+.news-tag {
+  display: inline-block;
+  background: gold;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.news-card h3 {
+  color: #fff;
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.news-card p {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.news-date {
+  display: block;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.poll-results {
+  margin-top: 25px;
+}
+
+.poll-row {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.bar {
+  width: 100%;
+  height: 10px;
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(to right, red, gold);
+  border-radius: 10px;
+  transition: width 1s ease-in-out;
+}
+
+/* Animated confirmation */
+.poll-result {
+  margin-top: 15px;
+  font-size: 18px;
+  color: gold;
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Fan Poll Section */
+.fan-poll-section {
+  background: linear-gradient(135deg, #000, #1a0033, #a70000);
+}
+
+.poll-subtitle {
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+/* Poll Container */
+.poll-box {
+  max-width: 420px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 18px;
+  border: 1px solid #a70000;
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+}
+
+/* Dropdown */
+.poll-box select {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 20px;
+  outline: none;
+  background: #111;
+  color: #fff;
+}
+
+/* Vote Button */
+.poll-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(to right, #a70000, gold);
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.poll-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+/* Jersey Showcase Section */
+.jersey-showcase {
+  background: linear-gradient(135deg, #000, #1a0033, #a70000);
+  padding: 60px 20px;
+}
+
+.jersey-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Side Images */
+.jersey-side img {
+  width: 260px;
+  max-width: 100%;
+  border-radius: 18px;
+  border: 2px solid gold;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  transition: transform 0.4s;
+}
+
+.jersey-side img:hover {
+  transform: scale(1.05);
+}
+
+/* Center Jersey */
+.jersey-center {
+  text-align: center;
+}
+
+.jersey-center img {
+  width: 320px;
+  max-width: 100%;
+  border-radius: 20px;
+  border: 3px solid #a70000;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+  transition: transform 0.4s;
+}
+
+.jersey-center img:hover {
+  transform: scale(1.08);
+}
+
+.jersey-center p {
+  margin-top: 15px;
+  color: gold;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+
+/* Make jersey section more cinematic */
+.jersey-showcase {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Depth + spacing */
+.jersey-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Side images slightly faded + behind */
+.jersey-side {
+  opacity: 0.85;
+}
+
+.jersey-side.left {
+  transform: translateX(-10px);
+}
+
+.jersey-side.right {
+  transform: translateX(10px);
+}
+
+/* HERO Jersey animation */
+.jersey-center img {
+  animation: floatJersey 4s ease-in-out infinite;
+}
+
+/* Glow ring behind jersey */
+.jersey-center::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255,0,0,0.4), transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(25px);
+}
+
+/* Floating animation */
+@keyframes floatJersey {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* Better text styling */
+.jersey-center p {
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(255,215,0,0.6);
+}
+
+/* Responsive polish */
+@media (max-width: 900px) {
+  .jersey-container {
+    flex-direction: column;
+  }
+
+  .jersey-side img {
+    width: 220px;
+  }
+
+  .jersey-center img {
+    width: 300px;
+  }
+}
+
+#players {
+  background: linear-gradient(135deg, #000000, #1a0033, #a70000); /* black → bluish → red */
+  padding: 60px 20px;
+  color: gold;
+  position: relative;
+  overflow: hidden;
+}
+
